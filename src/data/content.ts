@@ -24,30 +24,6 @@ export type Testimonial = {
  */
 export const testimonials: Testimonial[] = [];
 
-/** Earlier reviews from the previous website, kept for reference (not displayed). */
-export const archivedTestimonials: Testimonial[] = [
-  {
-    quote: "Thank you so much for the beautiful fresh flowers. The flowers are gorgeous and so fresh! I love them!",
-    name: "Ngo Nhat Anh",
-    role: "Sales Representative",
-  },
-  {
-    quote: "I was very surprised to receive the flowers from the shop. The flowers are beautiful, fresh, and very fragrant. I will definitely support the shop again!",
-    name: "Huynh Diem My",
-    role: "Customer Service",
-  },
-  {
-    quote: "I've never liked the flowers from a shop so much. They're beautiful, fresh, and fragrant too. Thank you!",
-    name: "Do My Linh",
-    role: "Freelancer",
-  },
-  {
-    quote: "I'm so incredibly grateful to the shop. Our partners really love the flowers from your shop. 5 stars!",
-    name: "Huynh Tieu Thu",
-    role: "Head of Training Management",
-  },
-];
-
 export type Article = {
   slug: string;
   title: string;

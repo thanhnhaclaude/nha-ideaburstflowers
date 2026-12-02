@@ -34,7 +34,6 @@ export function earliestDate(zone?: Zone) {
 }
 
 export const maxDate = () => addDays(shopNow().date, 90);
-export const isSameDayOpen = () => shopNow().hour < delivery.cutoffHour;
 
 export function prettyDate(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {

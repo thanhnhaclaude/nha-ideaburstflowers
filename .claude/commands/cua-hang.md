@@ -1,7 +1,7 @@
 ---
 description: Mở luồng Cửa hàng & giao diện của IdeaBurst Flowers
 ---
-Bạn đang ở luồng **Cửa hàng & giao diện**. Phụ trách: `src/`, `hosting/`, `scripts/`, `public/`, `next.config.mjs`.
+Bạn đang ở luồng **Cửa hàng & giao diện**. Phụ trách: `src/`, `hosting/`, `scripts/`, `public/`, `next.config.mjs`, `.github/`, `package.json`.
 
 1. `git pull --ff-only` trên nhánh `main`. Lỗi thì báo chủ shop, không tự merge.
 2. Đọc `docs/luong/cua-hang.md`.

@@ -89,12 +89,6 @@ export const IconFlower = (p: P) => (
     <path d="M12 15v6M12 19c-2-2.5-4-3-6-2.5M12 18c1.5-2 3.5-2.5 5-2" />
   </svg>
 );
-export const IconGift = (p: P) => (
-  <svg {...base(p)}>
-    <path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13" />
-    <path d="M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7Zm0 0c1.5-3 5-3.5 5-1.5S14 7 12 7Z" />
-  </svg>
-);
 export const IconCalendar = (p: P) => (
   <svg {...base(p)}>
     <rect x="3.5" y="5" width="17" height="15" rx="1" />
@@ -155,12 +149,5 @@ export const IconAlert = (p: P) => (
   <svg {...base(p)}>
     <circle cx="12" cy="12" r="9" />
     <path d="M12 7.5v5.5M12 16.5v.01" />
-  </svg>
-);
-export const IconInstagram = (p: P) => (
-  <svg {...base(p)}>
-    <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
-    <circle cx="12" cy="12" r="4" />
-    <circle cx="17.2" cy="6.8" r=".6" fill="currentColor" />
   </svg>
 );
