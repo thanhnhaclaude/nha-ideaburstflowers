@@ -43,7 +43,9 @@ if ($recipient === '') ib_fail(422, 'Please add the recipient\'s name.');
 $now = new DateTimeImmutable('now', $tz);
 $sameDayOk = ($zone['sameDay'] ?? false) && (int) $now->format('G') < (int) ($catalog['delivery']['cutoffHour'] ?? 14);
 $earliest = $sameDayOk ? $now->format('Y-m-d') : $now->modify('+1 day')->format('Y-m-d');
-$latest = $now->modify('+90 days')->format('Y-m-d');
+$mode = ($req['mode'] ?? 'payment') === 'subscription' ? 'subscription' : 'payment';
+// Stripe bills a subscription at signup and every cycle after: keep the first delivery inside the first weekly cycle (mirror of src/server/checkout.ts).
+$latest = $now->modify($mode === 'subscription' ? '+6 days' : '+90 days')->format('Y-m-d');
 if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || $date < $earliest || $date > $latest) {
     ib_fail(422, 'Please choose a delivery date between ' . $earliest . ' and ' . $latest . '.');
 }
@@ -72,8 +74,6 @@ $params = [
     ],
 ];
 if (!empty($cfg['stripe_tax'])) $params['automatic_tax'] = ['enabled' => 'true'];
-
-$mode = ($req['mode'] ?? 'payment') === 'subscription' ? 'subscription' : 'payment';
 
 if ($mode === 'payment') {
     // ---------- One-time order ----------

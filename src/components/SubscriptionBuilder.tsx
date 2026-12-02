@@ -3,7 +3,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { postJSON } from "@/lib/api";
 import { frequencies, plans } from "@/lib/catalog";
-import { earliestDate, findZone, maxDate, prettyDate, useMounted } from "@/lib/delivery";
+import { earliestDate, findZone, maxDate, prettyDate, SUB_MAX_DAYS, useMounted } from "@/lib/delivery";
 import { money } from "@/lib/format";
 import { IconAlert, IconCheck, IconLock } from "./Icons";
 
@@ -31,7 +31,8 @@ export default function SubscriptionBuilder() {
     e.preventDefault();
     setError("");
     if (!zone) return setError(/^\d{5}$/.test(zip) ? "Subscriptions are available within our local delivery area only." : "Enter a 5-digit delivery ZIP code.");
-    if (!start || start < minDate) return setError(`Choose a start date on or after ${prettyDate(minDate)}.`);
+    const lastDate = maxDate(SUB_MAX_DAYS);
+    if (!start || start < minDate || start > lastDate) return setError(`Choose a first delivery between ${prettyDate(minDate)} and ${prettyDate(lastDate)}.`);
     if (!recipient.trim()) return setError("Add the recipient's name.");
     setBusy(true);
     try {
@@ -104,7 +105,10 @@ export default function SubscriptionBuilder() {
             </div>
             <div className="field">
               <label htmlFor="s-start">First delivery</label>
-              <input id="s-start" className="input" type="date" min={mounted ? minDate : undefined} max={mounted ? maxDate() : undefined} value={start} onChange={(e) => setStart(e.target.value)} />
+              <input id="s-start" className="input" type="date" min={mounted ? minDate : undefined} max={mounted ? maxDate(SUB_MAX_DAYS) : undefined} value={start} onChange={(e) => setStart(e.target.value)} aria-describedby="s-start-h" />
+              <span className="hint" id="s-start-h">
+                Within the next {SUB_MAX_DAYS} days. Your card is charged today.
+              </span>
             </div>
             <div className="field full">
               <label htmlFor="s-recipient">Recipient name</label>

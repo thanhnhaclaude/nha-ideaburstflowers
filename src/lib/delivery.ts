@@ -33,7 +33,9 @@ export function earliestDate(zone?: Zone) {
   return sameDayOk ? now.date : addDays(now.date, 1);
 }
 
-export const maxDate = () => addDays(shopNow().date, 90);
+export const maxDate = (days = 90) => addDays(shopNow().date, days);
+/** Stripe bills a subscription at signup and every cycle after, so the first delivery must fall inside the first (shortest, weekly) cycle. Mirrored in src/server/checkout.ts and hosting/static/api/checkout.php. */
+export const SUB_MAX_DAYS = 6;
 
 export function prettyDate(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {

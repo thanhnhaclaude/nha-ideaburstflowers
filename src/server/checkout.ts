@@ -51,7 +51,8 @@ export async function createCheckout(body: Obj, req: Request) {
 
   const today = shopDate();
   const earliest = zone!.sameDay && today.hour < catalog.delivery.cutoffHour ? today.iso : shopDate(1).iso;
-  const latest = shopDate(90).iso;
+  // Stripe bills a subscription at signup and every cycle after: keep the first delivery inside the first weekly cycle (SUB_MAX_DAYS in src/lib/delivery.ts).
+  const latest = shopDate(body.mode === "subscription" ? 6 : 90).iso;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < earliest || date > latest) {
     fail(422, `Please choose a delivery date between ${earliest} and ${latest}.`);
   }
