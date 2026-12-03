@@ -26,6 +26,7 @@ Từ đợt rà soát 02/12, xếp theo mức quan trọng. Mục ghi "chờ ch�
 13. [từ seo] `src/app/sitemap.ts:8`: bỏ `lastModified: now` ở trang tĩnh, danh mục, sản phẩm.
 
 ## Nhật ký
+- 2026-12-03 — Vá nodemailer 10.6.1 lên 10.6.3 (GHSA-w5r8-mmxv-957g, Hostinger báo) — (commit này)
 - 2026-12-03 — Dependabot: quét hằng tuần, chỉ lấy bản đã ra đủ 7 ngày (bản vá bảo mật không chờ) — (commit này)
 - 2026-12-02 — Gói định kỳ: giới hạn ngày giao đầu 6 ngày ở giao diện, API Node và PHP (mục 1 đợt rà soát). Đã thử bản Node trên máy; bản PHP chưa chạy thử vì máy không có PHP — (commit này)
 - 2026-12-02 — Rà soát toàn bộ dự án, ghi 13 việc vào sổ; xoá mã thừa (đánh giá site cũ, 2 icon, `isSameDayOpen`, `stats.rating`, 5 class CSS); xoá nhánh `fix/patch-vulnerabilities-…` trên GitHub; thêm `.github/`, `package.json` vào phạm vi luồng — (commit này)
